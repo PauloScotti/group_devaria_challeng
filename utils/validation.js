@@ -1,33 +1,23 @@
-const checkName = (name) => {
-  return name?.toString().length > 2;
-};
+const text = (value) => (value ?? "").toString().trim();
+
+const checkName = (name) => text(name).length > 2;
 
 const checkEmail = (email) => {
-  const emailStr = email?.toString();
-  return (
-    emailStr.length >= 5 && emailStr.includes("@") && emailStr.includes(".")
-  );
+  const value = text(email);
+  return value.length >= 5 && value.includes("@") && value.includes(".");
 };
 
-const checkPassword = (password) => {
-  return password?.toString().length > 3;
-};
+const checkPassword = (password) => (password ?? "").toString().length > 3;
 
-const checkTitle = (title) => {
-  return title?.toString().length > 2;
-};
+const checkTitle = (title) => text(title).length > 2;
 
-const checkText = (text) => {
-  return text?.toString().length > 5;
-};
+const checkText = (body) => text(body).length > 5;
 
-const checkCategory = (category) => {
-  return category?.toString().length > 12;
-};
+// Categoria selecionada: id do MongoDB.
+const checkCategory = (category) => /^[a-f\d]{24}$/i.test(text(category));
 
-const checkConfirmPassword = (password, confirm) => {
-  return checkPassword(password) && password === confirm;
-};
+const checkConfirmPassword = (password, confirm) =>
+  checkPassword(password) && password === confirm;
 
 export {
   checkName,

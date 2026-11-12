@@ -65,13 +65,16 @@ function UpdateNews({ newsData, updateNewsList }) {
       newsToUpdateData.append("titulo", title);
       newsToUpdateData.append("materia", text);
       newsToUpdateData.append("categoria", selectedCategory);
-      newsToUpdateData.append("file", newsImage);
+      // newsImage começa como a URL atual; só há arquivo se a imagem foi trocada.
+      if (newsImage?.arquivo) {
+        newsToUpdateData.append("file", newsImage.arquivo);
+      }
 
       await newsService.updatetNewsById(newsData.id, newsToUpdateData);
 
       updateNewsList();
     } catch (error) {
-      console.error("Erro ao atualizar a notícia:", error);
+      alert("Erro ao atualizar a notícia. " + (error?.response?.data?.erro ?? ""));
     }
 
     setActionMessage("");
@@ -80,27 +83,21 @@ function UpdateNews({ newsData, updateNewsList }) {
   };
 
   const onRegisterCategory = async (e) => {
+    e.preventDefault();
+    if (!newCategory.trim()) {
+      return;
+    }
     try {
-      e.preventDefault();
-
-      const registerCategory = await newsService.registerCategory({
-        nomeCategoria: newCategory,
+      const { data } = await newsService.registerCategory({
+        nomeCategoria: newCategory.trim(),
       });
-
-      const category = document.getElementById("category");
-
-      let option = new Option(
-        newCategory,
-        registerCategory.data._id,
-        false,
-        true
-      );
-
-      category.appendChild(option);
+      // A categoria nova entra na lista e já fica selecionada.
+      setCategory((atual) => [...atual, { _id: data._id, nomeCategoria: newCategory.trim() }]);
+      setSelectedCategory(data._id);
       setNewCategoryClass("hide");
       setNewCategory("");
     } catch (error) {
-      alert("Erro ao cadastrar a categoria. " + error?.response?.data?.erro);
+      alert("Erro ao cadastrar a categoria. " + (error?.response?.data?.erro ?? ""));
     }
   };
 
@@ -157,7 +154,6 @@ function UpdateNews({ newsData, updateNewsList }) {
       setCategoryActionClass("");
       setCategoryAction(true);
       setNewCategoryClass("hide");
-      console.log(categoryToEditId);
     } else {
       setCategoryActionClass("hide");
       setCategoryAction(false);

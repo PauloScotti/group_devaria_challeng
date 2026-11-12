@@ -3,14 +3,14 @@ import { useEffect, useState } from "react";
 import Header from "@/components/Header";
 import Link from "next/link";
 import NewsService from "@/services/NewsService";
-import moment from "moment";
+import { formatDate } from "@/utils/date";
 
 const newsServices = new NewsService();
 
 export default function Article() {
   const router = useRouter();
 
-  const [newsData, setNewsData] = useState([]);
+  const [newsData, setNewsData] = useState({});
 
   useEffect(() => {
     const fetchData = async () => {
@@ -30,10 +30,6 @@ export default function Article() {
     fetchData();
   }, [router.query.id]);
 
-  const getFormatedDate = (date) => {
-    moment.locale("pt-br");
-    return moment(date).utc().format("DD/MM/Y");
-  };
 
   return (
     <div className="container-principal">
@@ -48,7 +44,7 @@ export default function Article() {
             </div>
             <div className="link-sections">
               <Link
-                href={`../section/${newsData.categoriaId}`}
+                href={`/section/${newsData.categoriaId}`}
                 alt={newsData.categoriaId}
               >
                 {newsData.categoria}
@@ -56,10 +52,12 @@ export default function Article() {
             </div>
           </div>
           <h1>{newsData.titulo}</h1>
-          <p>Publicada em {getFormatedDate(newsData.data)}</p>
-          <div className="article-image">
-            <img src={newsData.url} alt="Imagem da notícia" />
-          </div>
+          <p>Publicada em {formatDate(newsData.data)}</p>
+          {newsData.url && (
+            <div className="article-image">
+              <img src={newsData.url} alt="Imagem da notícia" />
+            </div>
+          )}
           <pre>
             <p>{newsData.materia}</p>
           </pre>

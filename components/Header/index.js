@@ -41,13 +41,17 @@ export default function Header() {
 
   const logout = () => {
     userServices.logout();
+    setNomeCompleto("");
+    setAvatar("");
     router.push("/");
   };
 
   const onSource = async (e) => {
     e.preventDefault();
 
-    router.push(`../source/${filter}`);
+    if (filter.trim()) {
+      router.push(`/source/${encodeURIComponent(filter.trim())}`);
+    }
   };
 
   const showHideMenuAction = () => {
@@ -57,8 +61,8 @@ export default function Header() {
 
   useEffect(() => {
     document.title = "DevaNews - O site de notícias dos devs";
-    setNomeCompleto(localStorage?.getItem("nome"));
-    setAvatar(localStorage?.getItem("avatar"));
+    setNomeCompleto(localStorage.getItem("nome") || "");
+    setAvatar(localStorage.getItem("avatar") || "");
     if (window.innerWidth <= 992) {
       setIsMobile(true);
     }
@@ -213,7 +217,7 @@ export default function Header() {
                 <li key={i}>
                   <Link
                     onClick={showHideMenuAction}
-                    href={`../section/${c._id}`}
+                    href={`/section/${c._id}`}
                     alt={c.nomeCategoria}
                   >
                     {c.nomeCategoria}

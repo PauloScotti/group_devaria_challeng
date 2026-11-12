@@ -5,7 +5,7 @@ export default function ListNews({ categoria, noticias, categoriaId }) {
     <div className="container-list-news">
       <div className="section-title">
         <h2>{categoria}</h2>
-        <Link href={`section/${categoriaId}`}>
+        <Link href={`/section/${categoriaId}`}>
           <span>ver tudo</span> <span>&gt;</span>
         </Link>
       </div>
@@ -13,7 +13,7 @@ export default function ListNews({ categoria, noticias, categoriaId }) {
       <div className="list-news">
         {noticias.map((noticia) => (
           <div className="news" key={noticia.id}>
-            <Link href={`article/${noticia.id}`}>
+            <Link href={`/article/${noticia.id}`}>
               <div className="figure-box">
                 <div className="figure">
                   <figure>

@@ -1,4 +1,5 @@
 import HttpService from "./HttpService";
+import { endSession, hasSession } from "../utils/session";
 
 export default class UserService extends HttpService {
   async login(credentials) {
@@ -20,12 +21,8 @@ export default class UserService extends HttpService {
     localStorage.setItem("id", user.data._id);
   }
 
-  async logout() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("nome");
-    localStorage.removeItem("email");
-    localStorage.removeItem("avatar");
-    localStorage.removeItem("id");
+  logout() {
+    endSession();
   }
 
   async registerUser(dados) {
@@ -37,11 +34,11 @@ export default class UserService extends HttpService {
   }
 
   async updateUser(id, dados) {
-    return this.put(`/adminusuario?id=${id}`, dados);
+    return this.put(`/adminusuario?id=${encodeURIComponent(id)}`, dados);
   }
 
   async deleteUser(id) {
-    return this.delete(`/adminusuario?id=${id}`);
+    return this.delete(`/adminusuario?id=${encodeURIComponent(id)}`);
   }
 
   async getUser() {
@@ -53,7 +50,7 @@ export default class UserService extends HttpService {
   }
 
   estaAutenticado() {
-    return localStorage.getItem("token");
+    return hasSession();
   }
 
   obterInformacoesDoUsuarioLogado() {

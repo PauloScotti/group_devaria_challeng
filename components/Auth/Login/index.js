@@ -9,7 +9,7 @@ import { useRouter } from "next/router";
 
 const userService = new UserService();
 
-export default function Login() {
+export default function Login({ onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState(false);
@@ -34,7 +34,11 @@ export default function Login() {
         senha: password,
       });
 
-      router.push("/admin");
+      if (onLogin) {
+        onLogin();
+      } else {
+        router.push("/admin");
+      }
     } catch (error) {
       alert("Erro ao realizar o login. " + error?.response?.data?.erro);
     }

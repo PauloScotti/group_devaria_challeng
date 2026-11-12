@@ -14,11 +14,11 @@ export default class NewsService extends HttpService {
   }
 
   async source(dados) {
-    return this.get(`/pesquisa?filtro=${dados}`);
+    return this.get(`/pesquisa?filtro=${encodeURIComponent(dados)}`);
   }
 
   async getNewsById(id) {
-    return this.get(`/listarnoticias?id=${id}`);
+    return this.get(`/listarnoticias?id=${encodeURIComponent(id)}`);
   }
 
   async getCategory() {
@@ -26,22 +26,22 @@ export default class NewsService extends HttpService {
   }
 
   async getNewsByCategory(id) {
-    return this.get(`/listarnoticiasporcategoria?id=${id}`);
+    return this.get(`/listarnoticiasporcategoria?id=${encodeURIComponent(id)}`);
   }
 
   async updatetNewsById(id, dados) {
-    return this.put(`/noticia?noticiaId=${id}`, dados);
+    return this.put(`/noticia?noticiaId=${encodeURIComponent(id)}`, dados);
   }
 
   async updatetCategory(id, dados) {
-    return this.put(`/categoria?id=${id}`, dados);
+    return this.put(`/categoria?id=${encodeURIComponent(id)}`, dados);
   }
 
   async deleteNews(id) {
-    return this.delete(`/noticia?noticiaId=${id}`);
+    return this.delete(`/noticia?noticiaId=${encodeURIComponent(id)}`);
   }
 
   async deleteCategory(id) {
-    return this.delete(`/categoria?id=${id}`);
+    return this.delete(`/categoria?id=${encodeURIComponent(id)}`);
   }
 }

@@ -48,55 +48,55 @@ export default function RegisterNews({ updateNewsList }) {
   };
 
   const onRegisterNews = async (e) => {
+    e.preventDefault();
+    if (!checkForm()) {
+      return;
+    }
+
+    setWhileSubmit(true);
+    setActionMessage("Salvando...");
+    setActionClassName("save");
     try {
-      e.preventDefault();
-
-      setWhileSubmit(true);
-      setActionMessage("Salvo com sucesso");
-      setActionClassName("save");
-
       const newsData = new FormData();
       newsData.append("titulo", title);
       newsData.append("materia", text);
       newsData.append("categoriaId", selectedCategory);
-      newsData.append("file", newsImage.arquivo);
+      if (newsImage?.arquivo) {
+        newsData.append("file", newsImage.arquivo);
+      }
 
       await newsServices.registerNews(newsData);
+      // Só limpa o formulário quando deu certo: em caso de erro o texto fica.
+      setTitle("");
+      setText("");
+      setNewsImage("");
+      setSelectedCategory("");
       updateNewsList();
     } catch (error) {
-      alert("Erro ao cadastrar a notícia. " + error?.response?.data?.erro);
+      alert("Erro ao cadastrar a notícia. " + (error?.response?.data?.erro ?? ""));
+    } finally {
+      setActionMessage("");
+      setWhileSubmit(false);
+      setActionClassName("hide");
     }
-
-    setActionMessage("");
-    setTitle("");
-    setText("");
-    setNewsImage("");
-    setWhileSubmit(false);
-    setActionClassName("hide");
   };
 
   const onRegisterCategory = async (e) => {
+    e.preventDefault();
+    if (!newCategory.trim()) {
+      return;
+    }
     try {
-      e.preventDefault();
-
-      const registerCategory = await newsServices.registerCategory({
-        nomeCategoria: newCategory,
+      const { data } = await newsServices.registerCategory({
+        nomeCategoria: newCategory.trim(),
       });
-
-      const category = document.getElementById("category");
-
-      let option = new Option(
-        newCategory,
-        registerCategory.data._id,
-        false,
-        true
-      );
-
-      category.appendChild(option);
+      // A categoria nova entra na lista e já fica selecionada.
+      setCategories((atual) => [...atual, { _id: data._id, nomeCategoria: newCategory.trim() }]);
+      setSelectedCategory(data._id);
       setNewCategoryClass("hide");
       setNewCategory("");
     } catch (error) {
-      alert("Erro ao cadastrar a categoria. " + error?.response?.data?.erro);
+      alert("Erro ao cadastrar a categoria. " + (error?.response?.data?.erro ?? ""));
     }
   };
 
@@ -127,6 +127,7 @@ export default function RegisterNews({ updateNewsList }) {
             <select
               name="category"
               id="category"
+              value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
             >
               <option value="">Selecione uma categoria</option>
