@@ -49,7 +49,7 @@ export default function ListNews() {
             {listNews.map((news, i) => {
               return (
                 <div className="news section" key={news.id}>
-                  <Link href={`../article/${news.id}`}>
+                  <Link href={`/article/${news.id}`}>
                     <div className="figure-box">
                       <div className="figure">
                         <figure>

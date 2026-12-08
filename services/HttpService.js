@@ -1,5 +1,6 @@
 import axios from "axios";
 import { ActionMensages } from "../helpers/ActionMessages";
+import { endSession, hasSession } from "../utils/session";
 
 export default class HttpService {
   constructor() {
@@ -22,14 +23,30 @@ export default class HttpService {
       return config;
     });
 
-    this.axios.interceptors.response.use((response) => {
+    const onFinish = () => {
       this.quantidadeRequisicoes--;
       if (this.quantidadeRequisicoes === 0) {
         ActionMensages.hide();
       }
+    };
 
-      return response;
-    });
+    this.axios.interceptors.response.use(
+      (response) => {
+        onFinish();
+        return response;
+      },
+      (error) => {
+        // Sem isto, uma requisição com erro deixava a mensagem de ação presa.
+        onFinish();
+
+        // Token expirado ou inválido: encerra a sessão e volta para o login.
+        if (error?.response?.status === 401 && hasSession()) {
+          endSession();
+          window.location.href = "/admin";
+        }
+        return Promise.reject(error);
+      }
+    );
   }
 
   post(url, data) {

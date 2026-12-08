@@ -1,4 +1,11 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {}
+const nextConfig = {
+  reactStrictMode: true,
+  sassOptions: {
+    // O Bootstrap ainda usa @import e funções antigas do Sass.
+    quietDeps: true,
+    silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'],
+  },
+};
 
-module.exports = nextConfig
+module.exports = nextConfig;

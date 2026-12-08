@@ -1,34 +1,52 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# DevaNews (front-end)
 
-## Getting Started
+Portal de notícias feito em grupo no desafio da Devaria: home com as notícias agrupadas por categoria, página da notícia, seções, busca e área administrativa (notícias, categorias e usuários).
 
-First, run the development server:
+Consome a API do DevaNews (repositório separado).
+
+## Stack
+
+Next.js 16 (Pages Router), React 19, React Bootstrap, Sass, Axios, Vitest.
+
+## Como rodar
+
+Requisito: Node 22+ e a API rodando.
+
+```bash
+npm install
+```
+
+```bash
+cp .env.example .env.local
+```
+
+Em `.env.local`, `NEXT_PUBLIC_API_URL` aponta para a API, sem `/api` no final.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm start` | Roda o build |
+| `npm test` | Testes unitários (Vitest) |
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Rotas
 
-## Learn More
+| Rota | Conteúdo |
+| --- | --- |
+| `/` | Notícias agrupadas por categoria |
+| `/article/[id]` | Notícia |
+| `/section/[id]` | Notícias de uma categoria |
+| `/source/[busca]` | Resultado da busca, com o termo destacado |
+| `/admin` | Login e gestão de notícias e categorias |
+| `/users` | Gestão de usuários |
 
-To learn more about Next.js, take a look at the following resources:
+## Comportamento
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- O texto das notícias é sempre exibido como texto: HTML gravado numa matéria ou digitado na busca não é interpretado.
+- Token expirado ou inválido (401) encerra a sessão e volta para o login.

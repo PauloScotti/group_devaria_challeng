@@ -10,16 +10,7 @@ const newsService = new NewsService();
 export default function Admin() {
   const [listNews, setListNews] = useState([]);
 
-  var filtro = document.getElementById("filtro-nome");
-  var tabela = document.getElementById("lista");
-  const sourceOnNewsTable = () => {
-    var nomeFiltro = filtro.value;
-    for (var i = 1; i < tabela.rows.length; i++) {
-      var conteudoCelula = tabela.rows[i].cells[1].innerText;
-      var corresponde = conteudoCelula.toLowerCase().indexOf(nomeFiltro) >= 0;
-      tabela.rows[i].style.display = corresponde ? "" : "none";
-    }
-  };
+  const [titleFilter, setTitleFilter] = useState("");
 
   const fetchData = async () => {
     try {
@@ -33,8 +24,8 @@ export default function Admin() {
         url: formatedData.url,
       }));
       setListNews(formatedNews);
-    } catch (error) {
-      console.error("Erro ao obter notícias:", error);
+    } catch {
+      alert("Não foi possível carregar as notícias.");
     }
   };
 
@@ -69,7 +60,8 @@ export default function Admin() {
                   size="8"
                   id="filtro-nome"
                   className="sourceOnNewsTable"
-                  onChange={sourceOnNewsTable}
+                  value={titleFilter}
+                  onChange={(e) => setTitleFilter(e.target.value)}
                   placeholder="Busca por títulos"
                 />
               </th>
@@ -77,9 +69,13 @@ export default function Admin() {
               <th>Matéria</th>
             </tr>
           </thead>
-          {listNews.map((news, i) => {
+          {listNews
+            .filter((news) =>
+              news.titulo?.toLowerCase().includes(titleFilter.trim().toLowerCase())
+            )
+            .map((news) => {
             return (
-              <tbody key={i}>
+              <tbody key={news.id}>
                 <tr>
                   <td className="action">
                     <UpdateNews
